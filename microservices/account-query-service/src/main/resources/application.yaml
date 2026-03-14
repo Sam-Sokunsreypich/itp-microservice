@@ -1,0 +1,108 @@
+#spring:
+#  liquibase:
+#    enabled: true
+#    url: jdbc:postgresql://localhost:16851/db_account_query
+#    user: itpusr
+#    password: itp@168
+#    driver-class-name: org.postgresql.Driver
+#
+#  application:
+#    name: account-query-service
+##  profiles:
+##    active: dev
+#  config:
+#      import: optional:configserver:http://localhost:8888
+##    security:
+##      oauth2:
+##        resourceserver:
+##          jwt:
+##            issuer-uri: http://localhost:9090
+#
+##  datasource:
+##    url: jdbc:postgresql://localhost:16851/db_account_query
+##    username: itpusr
+##    password: itp@168
+##    driver-class-name: org.postgresql.Driver
+#  r2dbc:
+#    url: r2dbc:postgresql://localhost:16851/db_account_query
+#    username: itpusr
+#    password: itp@168
+#  jpa:
+#    hibernate:
+#      ddl-auto: validate
+#    show-sql: false
+#    properties:
+#      hibernate:
+#        format_sql: true
+#eureka:
+#  instance:
+#    instance-id: ${spring.application.name}
+#    prefer-ip-address: true
+#
+#axon:
+#  axonserver:
+#    enabled: false
+#  serializer:
+#    general: jackson
+#    events: jackson
+#    messages: jackson
+
+spring:
+  application:
+    name: account-query-service
+
+  config:
+    import: optional:configserver:http://localhost:8888
+
+  datasource:
+    url: jdbc:postgresql://localhost:16851/db_account_query
+    username: itpusr
+    password: itp@168
+    driver-class-name: org.postgresql.Driver
+
+  r2dbc:
+    url: r2dbc:postgresql://localhost:16851/db_account_query
+    username: itpusr
+    password: itp@168
+
+  liquibase:
+    enabled: true
+    url: jdbc:postgresql://localhost:16851/db_account_query
+    user: itpusr
+    password: itp@168
+    driver-class-name: org.postgresql.Driver
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+eureka:
+  instance:
+    instance-id: ${spring.application.name}
+    prefer-ip-address: true
+
+axon:
+  axonserver:
+    enabled: false
+  update-check:
+    disabled: true
+  kafka:
+    bootstrap-servers: localhost:29092,localhost:29094,localhost:29096
+    default-topic: Axon.AccountCQRS.Events
+    client-id: kafka-axon-account-query
+    message-converter-mode: default # alternative is cloud_event <https://cloudevents.io/>
+    properties:
+      security.protocol: PLAINTEXT # PLAINTEXT for no security purpose
+    consumer:
+      event-processor-mode: pooled_streaming
+  serializer:
+    general: jackson
+    events: jackson
+    messages: jackson

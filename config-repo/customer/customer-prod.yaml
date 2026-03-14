@@ -1,0 +1,3 @@
+service:
+  name: Customer Service (Prod)
+  version: 1.0-release

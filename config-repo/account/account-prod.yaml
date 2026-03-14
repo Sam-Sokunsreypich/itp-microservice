@@ -1,0 +1,3 @@
+service:
+  name: Account Service (Prod)
+  version: 1.0-release
